@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人材サービス業界 詳細相関図・組織構造分析</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .section {
+            padding: 40px;
+        }
+        
+        .section-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: "▶";
+            color: #667eea;
+        }
+        
+        /* 業界構造の層 */
+        .layer {
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .layer-1 {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+        }
+        
+        .layer-2 {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+        }
+        
+        .layer-3 {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+        
+        .layer-4 {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+        }
+        
+        .layer-5 {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+        }
+        
+        .layer-6 {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+        }
+        
+        .layer-header {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .layer-badge {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7em;
+        }
+        
+        .layer-description {
+            margin: 15px 0;
+            font-size: 1.05em;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        /* 企業カード */
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .company-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .company-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .company-info {
+            margin: 8px 0;
+            font-size: 0.95em;
+            color: #555;
+        }
+        
+        .company-info strong {
+            color: #2c3e50;
+        }
+        
+        .company-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+        }
+        
+        /* ビジネスモデル図 */
+        .business-model {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .model-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .flow-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .flow-node {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            min-width: 180px;
+            position: relative;
+        }
+        
+        .flow-node::after {
+            content: "→";
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #667eea;
+        }
+        
+        .flow-node:last-child::after {
+            content: "";
+        }
+        
+        .flow-node-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .flow-node-desc {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        /* 契約書類型 */
+        .contract-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .contract-card {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .contract-card-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        
+        .contract-card-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .contract-card-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contract-card-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .contract-card-list li::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* 課題と解決策 */
+        .solution-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .solution-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .solution-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .solution-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .solution-item h4 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .solution-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .solution-item li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .solution-item li::before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+        }
+        
+        /* 市場動向 */
+        .trend-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .trend-title {
+            font-size: 1.3em;
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        /* 比較表 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .comparison-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-table th {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .comparison-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* 注釈 */
+        .note-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .note-title {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        /* 印刷対応 */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .layer:hover,
+            .company-card:hover {
+                transform: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .flow-diagram {
+                flex-direction: column;
+            }
+            
+            .flow-node::after {
+                content: "↓";
+                right: auto;
+                top: auto;
+                bottom: -30px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .companies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* アイコン */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏢 人材サービス業界 詳細相関図</h1>
+            <div class="subtitle">業界構造・ビジネスモデル・契約関係の完全分析 2024-2025年版</div>
+        </header>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">10.3兆円</div>
+                <div class="stat-label">2024年度市場規模（見込）</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">+5.6%</div>
+                <div class="stat-label">前年比成長率</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">475万人</div>
+                <div class="stat-label">年間紹介・就労者数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">800万件</div>
+                <div class="stat-label">年間取扱求人数</div>
+            </div>
+        </div>
+
+        <!-- 業界概要 -->
+        <div class="section">
+            <h2 class="section-title">業界概要</h2>
+            <div class="trend-box">
+                <div class="trend-title">📈 市場動向 2023-2024</div>
+                <ul>
+                    <li><strong>人材派遣業：</strong>9.3兆円（前年比+5.9%） - ITエンジニア・介護職で需要増</li>
+                    <li><strong>人材紹介業：</strong>4,110億円（前年比+17.1%） - 即戦力人材の採用需要が高まる</li>
+                    <li><strong>求人広告業：</strong>約1兆円規模を維持</li>
+                    <li><strong>再就職支援業：</strong>246億円（前年比+0.4%） - コロナ収束で需要は限定的</li>
+                    <li><strong>デジタル人材サービス：</strong>1.47兆円（前年比+7.8%） - DX推進で急成長</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 業界構造 6層モデル -->
+        <div class="section">
+            <h2 class="section-title">業界構造：6層モデル</h2>
+            
+            <!-- 第1層：総合人材サービスグループ -->
+            <div class="layer layer-1">
+                <div class="layer-header">
+                    <span>第1層：総合人材サービスグループ</span>
+                    <span class="layer-badge">国内TOP3 + 外資系大手</span>
+                </div>
+                <div class="layer-description">
+                    【役割】人材派遣・紹介・求人広告を統合的に展開。グループ全体で数兆円規模の売上を誇る業界のトップ企業群。国内外でM&Aを積極展開し、デジタル化・AI活用による差別化を図る。
+                </div>
+                
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">🏆 リクルートホールディングス</div>
+                        <div class="company-info"><strong>売上高：</strong>3.43兆円（2024年度）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約60,000名</div>
+                        <div class="company-info"><strong>事業：</strong>人材派遣・紹介、求人メディア（リクナビ・リクナビNEXT・Indeed・Glassdoor）</div>
+                        <div class="company-info"><strong>強み：</strong>国内最大手、グローバル展開、AIマッチング技術</div>
+                        <div class="company-tags">
+                            <span class="tag">派遣</span>
+                            <span class="tag">紹介</span>
+                            <span class="tag">求人広告</span>
+                            <span class="tag">海外展開</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">パーソルホールディングス</div>
+                        <div class="company-info"><strong>売上高：</strong>1.22兆円（2024年度）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約58,000名</div>
+                        <div class="company-info"><strong>事業：</strong>人材派遣・紹介（パーソルテンプスタッフ・パーソルキャリア）、BPO</div>
+                        <div class="company-info"><strong>強み：</strong>業界No.2、派遣・紹介事業に特化、M&A積極展開</div>
+                        <div class="company-tags">
+                            <span class="tag">派遣</span>
+                            <span class="tag">紹介</span>
+                            <span class="tag">BPO</span>
+                            <span class="tag">テック活用</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">パソナグループ</div>
+                        <div class="company-info"><strong>売上高：</strong>3,725億円（2024年度）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約20,000名</div>
+                        <div class="company-info"><strong>事業：</strong>人材派遣・紹介、再就職支援、BPO、福利厚生アウトソーシング</div>
+                        <div class="company-info"><strong>強み：</strong>官公庁との強いつながり、地方創生事業（淡路島本社移転）</div>
+                        <div class="company-tags">
+                            <span class="tag">派遣</span>
+                            <span class="tag">紹介</span>
+                            <span class="tag">官公庁</span>
+                            <span class="tag">地方創生</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🌍 アデコグループ（スイス）</div>
+                        <div class="company-info"><strong>売上高：</strong>約3兆円規模（グローバル）</div>
+                        <div class="company-info"><strong>拠点：</strong>世界60カ国以上</div>
+                        <div class="company-info"><strong>日本事業：</strong>派遣・紹介・BPO</div>
+                        <div class="company-info"><strong>強み：</strong>世界最大級、外資系企業との強いネットワーク</div>
+                        <div class="company-tags">
+                            <span class="tag">外資系</span>
+                            <span class="tag">グローバル</span>
+                            <span class="tag">ハイクラス</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🌍 ランスタッド（オランダ）</div>
+                        <div class="company-info"><strong>売上高：</strong>約3.2兆円（グローバル）</div>
+                        <div class="company-info"><strong>拠点：</strong>世界39カ国</div>
+                        <div class="company-info"><strong>日本事業：</strong>派遣・紹介・RPO</div>
+                        <div class="company-info"><strong>強み：</strong>世界シェアNo.1、製造・技術系に強み</div>
+                        <div class="company-tags">
+                            <span class="tag">外資系</span>
+                            <span class="tag">製造</span>
+                            <span class="tag">技術系</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🌍 マンパワーグループ（米国）</div>
+                        <div class="company-info"><strong>売上高：</strong>約2.8兆円（グローバル）</div>
+                        <div class="company-info"><strong>拠点：</strong>世界80カ国</div>
+                        <div class="company-info"><strong>日本事業：</strong>派遣・紹介・RPO</div>
+                        <div class="company-info"><strong>強み：</strong>世界三大人材サービス、航空宇宙産業に強み</div>
+                        <div class="company-tags">
+                            <span class="tag">外資系</span>
+                            <span class="tag">専門職</span>
+                            <span class="tag">グローバル</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第2層：求人メディア専業 -->
+            <div class="layer layer-2">
+                <div class="layer-header">
+                    <span>第2層：求人メディア・人材紹介専業</span>
+                    <span class="layer-badge">売上500億〜3,000億円規模</span>
+                </div>
+                <div class="layer-description">
+                    【役割】求人広告や人材紹介に特化した企業群。マイナビ・エンなど就活・転職メディアのブランド力を持つ企業や、IT・介護など特定領域に強みを持つ専門企業。デジタルマーケティングとAI活用が競争力の源泉。
+                </div>
+                
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">株式会社マイナビ</div>
+                        <div class="company-info"><strong>売上高：</strong>約3,000億円規模</div>
+                        <div class="company-info"><strong>事業：</strong>新卒採用メディア（マイナビ2027）、転職サイト（マイナビ転職）、人材紹介</div>
+                        <div class="company-info"><strong>強み：</strong>新卒採用で圧倒的シェア、全国ネットワーク</div>
+                        <div class="company-tags">
+                            <span class="tag">求人広告</span>
+                            <span class="tag">新卒</span>
+                            <span class="tag">転職</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">エン株式会社（旧：エン・ジャパン）</div>
+                        <div class="company-info"><strong>売上高：</strong>約700億円</div>
+                        <div class="company-info"><strong>従業員数：</strong>約3,000名</div>
+                        <div class="company-info"><strong>事業：</strong>転職サイト（エン転職）、派遣求人サイト、人材紹介</div>
+                        <div class="company-info"><strong>強み：</strong>ユーザー満足度No.1、口コミプラットフォーム</div>
+                        <div class="company-tags">
+                            <span class="tag">求人広告</span>
+                            <span class="tag">口コミ</span>
+                            <span class="tag">中途採用</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">ディップ株式会社</div>
+                        <div class="company-info"><strong>売上高：</strong>約500億円</div>
+                        <div class="company-info"><strong>事業：</strong>アルバイト求人（バイトル）、看護師転職（ナースではたらこ）</div>
+                        <div class="company-info"><strong>強み：</strong>アルバイト求人でトップクラス、AI活用</div>
+                        <div class="company-tags">
+                            <span class="tag">アルバイト</span>
+                            <span class="tag">看護師</span>
+                            <span class="tag">デジタル</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">レバレジーズ株式会社</div>
+                        <div class="company-info"><strong>売上高：</strong>約1,200億円</div>
+                        <div class="company-info"><strong>事業：</strong>IT人材（レバテック）、医療介護（レバウェル）、若手転職（ハタラクティブ）</div>
+                        <div class="company-info"><strong>強み：</strong>急成長、領域特化型、高いマッチング率</div>
+                        <div class="company-tags">
+                            <span class="tag">IT特化</span>
+                            <span class="tag">医療介護</span>
+                            <span class="tag">成長企業</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">ビズリーチ（Visional）</div>
+                        <div class="company-info"><strong>売上高：</strong>約600億円</div>
+                        <div class="company-info"><strong>事業：</strong>ハイクラス転職（ビズリーチ）、若手向け（キャリトレ）</div>
+                        <div class="company-info"><strong>強み：</strong>ハイクラス人材に特化、ダイレクトリクルーティング</div>
+                        <div class="company-tags">
+                            <span class="tag">ハイクラス</span>
+                            <span class="tag">スカウト</span>
+                            <span class="tag">HR Tech</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">JAC Recruitment</div>
+                        <div class="company-info"><strong>売上高：</strong>約400億円</div>
+                        <div class="company-info"><strong>事業：</strong>ハイクラス・外資系人材紹介</div>
+                        <div class="company-info"><strong>強み：</strong>管理職・専門職に強み、外資系案件多数</div>
+                        <div class="company-tags">
+                            <span class="tag">ハイクラス</span>
+                            <span class="tag">外資系</span>
+                            <span class="tag">管理職</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第3層：特化型人材サービス -->
+            <div class="layer layer-3">
+                <div class="layer-header">
+                    <span>第3層：特化型人材サービス</span>
+                    <span class="layer-badge">IT・医療・製造・建設など業界特化</span>
+                </div>
+                <div class="layer-description">
+                    【役割】特定業界・職種に特化した人材派遣・紹介会社。IT技術者派遣、医療介護、製造業、建設業など専門性の高い領域で強みを発揮。業界知識と企業ネットワークが競争優位性。
+                </div>
+                
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">オープンアップグループ</div>
+                        <div class="company-info"><strong>売上高：</strong>約1,800億円</div>
+                        <div class="company-info"><strong>派遣社員数：</strong>約22,690名（2024年6月）</div>
+                        <div class="company-info"><strong>事業：</strong>機電・IT・製造・建設分野の技術者派遣</div>
+                        <div class="company-info"><strong>強み：</strong>エンジニア派遣国内最大規模、旧夢真×ビーネックス統合</div>
+                        <div class="company-tags">
+                            <span class="tag">エンジニア</span>
+                            <span class="tag">建設</span>
+                            <span class="tag">IT</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">ウィルグループ</div>
+                        <div class="company-info"><strong>売上高：</strong>約1,200億円</div>
+                        <div class="company-info"><strong>事業：</strong>販売員・コールセンター・介護人材派遣</div>
+                        <div class="company-info"><strong>強み：</strong>販売員派遣で業界2位、セールスプロモーション</div>
+                        <div class="company-tags">
+                            <span class="tag">販売</span>
+                            <span class="tag">コールセンター</span>
+                            <span class="tag">介護</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">エムスリーキャリア</div>
+                        <div class="company-info"><strong>事業：</strong>医師・薬剤師の人材紹介</div>
+                        <div class="company-info"><strong>強み：</strong>医療専門、医師会員28万人のプラットフォーム活用</div>
+                        <div class="company-tags">
+                            <span class="tag">医療</span>
+                            <span class="tag">医師</span>
+                            <span class="tag">専門職</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">エス・エム・エス</div>
+                        <div class="company-info"><strong>売上高：</strong>約500億円</div>
+                        <div class="company-info"><strong>事業：</strong>介護・医療・ヘルスケア領域の人材紹介</div>
+                        <div class="company-info"><strong>強み：</strong>介護業界特化、事業者向けプラットフォーム</div>
+                        <div class="company-tags">
+                            <span class="tag">介護</span>
+                            <span class="tag">医療</span>
+                            <span class="tag">プラットフォーム</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">メイテックグループ</div>
+                        <div class="company-info"><strong>売上高：</strong>約1,000億円</div>
+                        <div class="company-info"><strong>事業：</strong>製造業向けエンジニア派遣</div>
+                        <div class="company-info"><strong>強み：</strong>技術者派遣の老舗、高度な技術力</div>
+                        <div class="company-tags">
+                            <span class="tag">製造</span>
+                            <span class="tag">エンジニア</span>
+                            <span class="tag">技術派遣</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">ネオキャリア</div>
+                        <div class="company-info"><strong>売上高：</strong>約600億円</div>
+                        <div class="company-info"><strong>事業：</strong>若手向け人材紹介、保育士・介護士特化</div>
+                        <div class="company-info"><strong>強み：</strong>第二新卒に強み、成長企業</div>
+                        <div class="company-tags">
+                            <span class="tag">若手</span>
+                            <span class="tag">保育</span>
+                            <span class="tag">介護</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第4層：地域密着型人材会社 -->
+            <div class="layer layer-4">
+                <div class="layer-header">
+                    <span>第4層：地域密着型・中堅人材会社</span>
+                    <span class="layer-badge">地方・特定エリア強化</span>
+                </div>
+                <div class="layer-description">
+                    【役割】特定地域に根ざした人材サービスを展開。地元企業との強固なネットワークと地域雇用への貢献が強み。大手がカバーしきれないニッチ市場や中小企業向けサービスを提供。
+                </div>
+                
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">地域密着型人材会社</div>
+                        <div class="company-info"><strong>特徴：</strong>都道府県単位で展開</div>
+                        <div class="company-info"><strong>強み：</strong>地元企業との強いつながり、地域雇用創出</div>
+                        <div class="company-info"><strong>課題：</strong>大手との差別化、デジタル化対応</div>
+                        <div class="company-tags">
+                            <span class="tag">地域密着</span>
+                            <span class="tag">中小企業</span>
+                            <span class="tag">地方創生</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">リンクアンドモチベーション</div>
+                        <div class="company-info"><strong>売上高：</strong>約400億円</div>
+                        <div class="company-info"><strong>事業：</strong>組織開発コンサル、採用・人材育成支援</div>
+                        <div class="company-info"><strong>強み：</strong>モチベーションエンジニアリング</div>
+                        <div class="company-tags">
+                            <span class="tag">コンサル</span>
+                            <span class="tag">組織開発</span>
+                            <span class="tag">人材育成</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">学情</div>
+                        <div class="company-info"><strong>売上高：</strong>約200億円</div>
+                        <div class="company-info"><strong>事業：</strong>新卒採用メディア（あさがくナビ）、転職サイト（Re就活）</div>
+                        <div class="company-info"><strong>強み：</strong>第二新卒・若手に特化</div>
+                        <div class="company-tags">
+                            <span class="tag">新卒</span>
+                            <span class="tag">第二新卒</span>
+                            <span class="tag">若手</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第5層：HRテック・プラットフォーム -->
+            <div class="layer layer-5">
+                <div class="layer-header">
+                    <span>第5層：HRテック・プラットフォーム</span>
+                    <span class="layer-badge">AI・自動化・データ活用</span>
+                </div>
+                <div class="layer-description">
+                    【役割】テクノロジーを活用した人材マッチング、勤怠管理、採用管理システムを提供。AI・データ分析によるマッチング精度向上、業務効率化ツールの提供で業界のDXを牽引。
+                </div>
+                
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">株式会社ビズリーチ（HRテック部門）</div>
+                        <div class="company-info"><strong>サービス：</strong>ダイレクトリクルーティングプラットフォーム</div>
+                        <div class="company-info"><strong>強み：</strong>データベースマッチング、スカウト機能</div>
+                        <div class="company-tags">
+                            <span class="tag">プラットフォーム</span>
+                            <span class="tag">データベース</span>
+                            <span class="tag">AI</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">株式会社SmartHR</div>
+                        <div class="company-info"><strong>サービス：</strong>クラウド人事労務ソフト</div>
+                        <div class="company-info"><strong>強み：</strong>労務管理の自動化、50,000社以上導入</div>
+                        <div class="company-tags">
+                            <span class="tag">労務管理</span>
+                            <span class="tag">クラウド</span>
+                            <span class="tag">自動化</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">株式会社カオナビ</div>
+                        <div class="company-info"><strong>サービス：</strong>タレントマネジメントシステム</div>
+                        <div class="company-info"><strong>強み：</strong>人材データの可視化、配置最適化</div>
+                        <div class="company-tags">
+                            <span class="tag">タレントマネジメント</span>
+                            <span class="tag">データ分析</span>
+                            <span class="tag">可視化</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">株式会社HRMOS（ビズリーチ）</div>
+                        <div class="company-info"><strong>サービス：</strong>採用管理システム（ATS）</div>
+                        <div class="company-info"><strong>強み：</strong>応募者管理の一元化</div>
+                        <div class="company-tags">
+                            <span class="tag">ATS</span>
+                            <span class="tag">採用管理</span>
+                            <span class="tag">効率化</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第6層：関連サービス提供者 -->
+            <div class="layer layer-6">
+                <div class="layer-header">
+                    <span>第6層：関連サービス・支援機関</span>
+                    <span class="layer-badge">教育・研修・コンサル・公的機関</span>
+                </div>
+                <div class="layer-description">
+                    【役割】人材育成・研修、組織開発コンサル、福利厚生アウトソーシング、公的職業紹介（ハローワーク）など、人材サービスに関連する周辺事業を展開。業界エコシステムの一翼を担う。
+                </div>
+                
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">ハローワーク（公共職業安定所）</div>
+                        <div class="company-info"><strong>運営：</strong>厚生労働省</div>
+                        <div class="company-info"><strong>役割：</strong>無料の職業紹介、雇用保険給付</div>
+                        <div class="company-info"><strong>特徴：</strong>全国544カ所、年間500万件以上の求職相談</div>
+                        <div class="company-tags">
+                            <span class="tag">公的機関</span>
+                            <span class="tag">無料</span>
+                            <span class="tag">雇用保険</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">教育・研修事業者</div>
+                        <div class="company-info"><strong>事業：</strong>ビジネススキル研修、資格取得支援、リスキリング</div>
+                        <div class="company-info"><strong>代表企業：</strong>リクルートマネジメントソリューションズ、パーソル総合研究所</div>
+                        <div class="company-tags">
+                            <span class="tag">研修</span>
+                            <span class="tag">リスキリング</span>
+                            <span class="tag">人材育成</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">福利厚生アウトソーシング</div>
+                        <div class="company-info"><strong>事業：</strong>福利厚生パッケージ、健康経営支援</div>
+                        <div class="company-info"><strong>代表企業：</strong>ベネフィット・ワン、リロクラブ</div>
+                        <div class="company-tags">
+                            <span class="tag">福利厚生</span>
+                            <span class="tag">健康経営</span>
+                            <span class="tag">BPO</span>
+                        </div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">組織開発コンサル</div>
+                        <div class="company-info"><strong>事業：</strong>組織診断、エンゲージメント調査、人事制度設計</div>
+                        <div class="company-info"><strong>強み：</strong>データドリブンな組織改善</div>
+                        <div class="company-tags">
+                            <span class="tag">コンサル</span>
+                            <span class="tag">組織診断</span>
+                            <span class="tag">制度設計</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ビジネスモデル -->
+        <div class="section">
+            <h2 class="section-title">ビジネスモデル：4つの主要業態</h2>
+            
+            <!-- 人材派遣 -->
+            <div class="business-model">
+                <div class="model-title">📋 1. 人材派遣（市場規模：9.3兆円）</div>
+                <div class="flow-diagram">
+                    <div class="flow-node">
+                        <div class="flow-node-title">派遣元企業<br>（派遣会社）</div>
+                        <div class="flow-node-desc">派遣労働者と雇用契約<br>給与支払い・社会保険</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-title">派遣先企業<br>（クライアント）</div>
+                        <div class="flow-node-desc">業務指揮命令権<br>派遣料金支払い</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-title">派遣労働者</div>
+                        <div class="flow-node-desc">派遣先で就業<br>給与は派遣元から</div>
+                    </div>
+                </div>
+                <div class="layer-description">
+                    <strong>特徴：</strong>派遣会社が雇用主、派遣先が指揮命令。期間制限あり（原則3年）。有期雇用派遣と無期雇用派遣の2種類。<br>
+                    <strong>収益モデル：</strong>派遣料金（時給×稼働時間）から派遣労働者への給与・社会保険料を差し引いた粗利（マージン率20〜30%）<br>
+                    <strong>主要規制法：</strong>労働者派遣法、労働契約法
+                </div>
+            </div>
+            
+            <!-- 人材紹介 -->
+            <div class="business-model">
+                <div class="model-title">🤝 2. 人材紹介（市場規模：4,110億円）</div>
+                <div class="flow-diagram">
+                    <div class="flow-node">
+                        <div class="flow-node-title">人材紹介会社</div>
+                        <div class="flow-node-desc">求人企業と求職者を<br>マッチング・仲介</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-title">求人企業</div>
+                        <div class="flow-node-desc">採用成功時に<br>紹介手数料を支払い</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-title">求職者</div>
+                        <div class="flow-node-desc">企業と直接雇用契約<br>※無料で利用</div>
+                    </div>
+                </div>
+                <div class="layer-description">
+                    <strong>特徴：</strong>採用決定時のみ成果報酬。紹介会社は仲介のみで雇用関係なし。<br>
+                    <strong>収益モデル：</strong>採用決定者の理論年収の30〜35%（ハイクラスは40〜50%）を成功報酬として受領。早期退職時は返金規定あり。<br>
+                    <strong>主要規制法：</strong>職業安定法（有料職業紹介事業の許可必要）
+                </div>
+            </div>
+            
+            <!-- 求人広告 -->
+            <div class="business-model">
+                <div class="model-title">📰 3. 求人広告（市場規模：約1兆円）</div>
+                <div class="flow-diagram">
+                    <div class="flow-node">
+                        <div class="flow-node-title">求人メディア運営会社</div>
+                        <div class="flow-node-desc">求人サイト・アプリ<br>運営・集客</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-title">求人企業</div>
+                        <div class="flow-node-desc">掲載料金を支払い<br>（結果によらず先行投資）</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-title">求職者</div>
+                        <div class="flow-node-desc">サイトで求人閲覧<br>直接応募</div>
+                    </div>
+                </div>
+                <div class="layer-description">
+                    <strong>特徴：</strong>掲載ベースの課金。採用成否に関わらず料金発生。求人数と応募者数が収益を左右。<br>
+                    <strong>収益モデル：</strong>掲載料（4週間20〜100万円）、オプション料金（上位表示・スカウト機能など）。近年は成果報酬型も増加。<br>
+                    <strong>主要規制法：</strong>職業安定法（募集情報等提供事業）
+                </div>
+            </div>
+            
+            <!-- 再就職支援・アウトソーシング -->
+            <div class="business-model">
+                <div class="model-title">🔄 4. 再就職支援・アウトソーシング（市場規模：数千億円規模）</div>
+                <div class="flow-diagram">
+                    <div class="flow-node">
+                        <div class="flow-node-title">支援事業者</div>
+                        <div class="flow-node-desc">キャリア相談<br>求人紹介・研修</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-title">企業（リストラ実施）</div>
+                        <div class="flow-node-desc">従業員1名あたり<br>支援料金を支払い</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-title">退職予定者</div>
+                        <div class="flow-node-desc">再就職サポートを<br>無料で受ける</div>
+                    </div>
+                </div>
+                <div class="layer-description">
+                    <strong>特徴：</strong>企業が退職者への再就職支援として外部委託。キャリアカウンセリング・求人紹介・面接対策などを提供。<br>
+                    <strong>収益モデル：</strong>1名あたり30〜100万円の支援パッケージ料金。BPOは業務単価×取扱件数。
+                </div>
+            </div>
+        </div>
+
+        <!-- 契約書類型 -->
+        <div class="section">
+            <h2 class="section-title">業務プロセスと発生する契約書類型</h2>
+            
+            <div class="contract-types">
+                <div class="contract-card">
+                    <div class="contract-card-title">🔷 人材派遣事業</div>
+                    <ul class="contract-card-list">
+                        <li><strong>労働者派遣基本契約書</strong><br>派遣元⇔派遣先（継続取引の基本条件）</li>
+                        <li><strong>労働者派遣個別契約書</strong>★必須<br>派遣元⇔派遣先（派遣労働者毎、労働者派遣法26条）</li>
+                        <li><strong>雇用契約書</strong><br>派遣元⇔派遣労働者（有期/無期）</li>
+                        <li><strong>労働条件通知書</strong>★必須<br>派遣元→派遣労働者（労働基準法）</li>
+                        <li><strong>派遣先管理台帳</strong>★必須<br>派遣先が作成・3年保管義務</li>
+                        <li><strong>派遣元管理台帳</strong>★必須<br>派遣元が作成・3年保管義務</li>
+                        <li><strong>抵触日通知書</strong><br>派遣先→派遣元（3年ルール関連）</li>
+                        <li><strong>秘密保持契約（NDA）</strong><br>情報漏洩防止</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-card">
+                    <div class="contract-card-title">🔷 人材紹介事業</div>
+                    <ul class="contract-card-list">
+                        <li><strong>人材紹介基本契約書</strong><br>紹介会社⇔求人企業</li>
+                        <li><strong>求人票・募集要項</strong><br>求人条件の明示</li>
+                        <li><strong>雇用契約書</strong><br>求人企業⇔採用者（紹介会社は関与せず）</li>
+                        <li><strong>紹介手数料請求書</strong><br>成功報酬の請求（理論年収の30〜35%）</li>
+                        <li><strong>返金規定契約</strong><br>早期退職時の手数料返金条件</li>
+                        <li><strong>個人情報取扱同意書</strong><br>求職者から取得</li>
+                        <li><strong>秘密保持契約（NDA）</strong><br>求人企業⇔紹介会社</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-card">
+                    <div class="contract-card-title">🔷 求人広告事業</div>
+                    <ul class="contract-card-list">
+                        <li><strong>求人広告掲載契約書</strong><br>メディア運営会社⇔求人企業</li>
+                        <li><strong>掲載申込書</strong><br>掲載期間・プラン・料金</li>
+                        <li><strong>原稿制作委託契約</strong><br>取材・撮影・ライティング</li>
+                        <li><strong>オプションサービス契約</strong><br>上位表示・スカウトメール配信</li>
+                        <li><strong>代理店委託契約</strong><br>広告代理店経由の場合</li>
+                        <li><strong>利用規約</strong><br>求職者向けサイト利用条件</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-card">
+                    <div class="contract-card-title">🔷 BPO・アウトソーシング</div>
+                    <ul class="contract-card-list">
+                        <li><strong>業務委託基本契約書</strong><br>委託元⇔受託企業</li>
+                        <li><strong>個別業務委託契約書</strong><br>具体的業務範囲・納期・報酬</li>
+                        <li><strong>SLA（サービスレベル契約）</strong><br>品質基準・ペナルティ条項</li>
+                        <li><strong>データ利用契約</strong><br>委託業務で扱うデータの取扱い</li>
+                        <li><strong>再委託承認書</strong><br>再委託の可否・条件</li>
+                        <li><strong>秘密保持契約（NDA）</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="contract-card">
+                    <div class="contract-card-title">🔷 システム・プラットフォーム</div>
+                    <ul class="contract-card-list">
+                        <li><strong>システム利用規約</strong><br>SaaS・プラットフォーム利用条件</li>
+                        <li><strong>データ処理委託契約</strong><br>個人情報の処理委託</li>
+                        <li><strong>API利用契約</strong><br>外部連携・データ連携</li>
+                        <li><strong>プライバシーポリシー</strong><br>個人情報保護方針</li>
+                        <li><strong>クラウドサービス利用契約</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="contract-card">
+                    <div class="contract-card-title">🔷 その他関連契約</div>
+                    <ul class="contract-card-list">
+                        <li><strong>M&A・事業譲渡契約</strong><br>人材会社の買収・統合</li>
+                        <li><strong>フランチャイズ契約</strong><br>加盟店展開</li>
+                        <li><strong>業務提携契約</strong><br>企業間連携</li>
+                        <li><strong>コンサルティング契約</strong><br>組織開発・人事制度設計</li>
+                        <li><strong>講師派遣契約</strong><br>研修サービス提供</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 契約書AIレビュー・管理で解決できる課題 -->
+        <div class="section">
+            <h2 class="section-title">人材サービス業界の課題と解決策</h2>
+            
+            <div class="solution-box">
+                <div class="solution-title">💡 電子契約サービスで解決できる課題</div>
+                <div class="solution-items">
+                    <div class="solution-item">
+                        <h4>📄 大量の紙契約の管理負担</h4>
+                        <ul>
+                            <li>派遣社員1人あたり複数の契約書（基本・個別・雇用）</li>
+                            <li>月間数百〜数千件の契約締結業務</li>
+                            <li>印刷・押印・郵送の時間とコスト</li>
+                            <li><strong>解決：</strong>電子署名で即時締結、ペーパーレス化</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-item">
+                        <h4>⏰ 契約締結の遅延リスク</h4>
+                        <ul>
+                            <li>派遣開始日に間に合わない契約書</li>
+                            <li>郵送の往復で1週間以上かかる</li>
+                            <li>押印漏れ・記入ミスの差し戻し</li>
+                            <li><strong>解決：</strong>即日〜数時間での契約締結</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-item">
+                        <h4>🔍 契約書の検索・管理困難</h4>
+                        <ul>
+                            <li>過去契約の探索に時間がかかる</li>
+                            <li>保管期限（3年）の管理負担</li>
+                            <li>複数拠点での契約書分散</li>
+                            <li><strong>解決：</strong>クラウド一元管理、全文検索</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="solution-box">
+                <div class="solution-title">🤖 契約書AIレビューツールで解決できる課題</div>
+                <div class="solution-items">
+                    <div class="solution-item">
+                        <h4>⚠️ 法令違反リスク</h4>
+                        <ul>
+                            <li>労働者派遣法26条の必須記載事項漏れ</li>
+                            <li>法改正対応の遅れ（2020年同一労働同一賃金等）</li>
+                            <li>3年ルール抵触日の記載ミス</li>
+                            <li><strong>解決：</strong>AIが法令チェック、必須条項チェック</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-item">
+                        <h4>📋 契約審査の属人化・負担</h4>
+                        <ul>
+                            <li>法務担当者の審査待ちでボトルネック</li>
+                            <li>契約審査の品質がバラバラ</li>
+                            <li>膨大な契約書レビューで残業増</li>
+                            <li><strong>解決：</strong>AIによる自動レビュー、標準化</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-item">
+                        <h4>💰 不利な契約条件の見落とし</h4>
+                        <ul>
+                            <li>派遣料金・手数料率の不利条件</li>
+                            <li>損害賠償条項の過重な責任</li>
+                            <li>返金規定の一方的な不利</li>
+                            <li><strong>解決：</strong>AIがリスク条項を自動検出</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="solution-box">
+                <div class="solution-title">📊 契約書管理サービスで解決できる課題</div>
+                <div class="solution-items">
+                    <div class="solution-item">
+                        <h4>📅 契約更新・期限管理の漏れ</h4>
+                        <ul>
+                            <li>派遣基本契約の自動更新管理</li>
+                            <li>個別契約の期間満了アラート</li>
+                            <li>3年抵触日の自動通知</li>
+                            <li><strong>解決：</strong>期限到来の自動通知、更新フロー</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-item">
+                        <h4>🔐 情報漏洩・コンプライアンスリスク</h4>
+                        <ul>
+                            <li>契約書の紛失・盗難リスク</li>
+                            <li>個人情報の不適切な管理</li>
+                            <li>監査対応での書類提出遅延</li>
+                            <li><strong>解決：</strong>アクセス権限管理、暗号化保管</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-item">
+                        <h4>📈 契約状況の可視化不足</h4>
+                        <ul>
+                            <li>契約件数・金額の集計に時間がかかる</li>
+                            <li>事業所別の契約状況が不明</li>
+                            <li>リスク契約の把握困難</li>
+                            <li><strong>解決：</strong>ダッシュボードで契約状況可視化</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 業界課題と今後の展望 -->
+        <div class="section">
+            <h2 class="section-title">業界の課題と今後の展望</h2>
+            
+            <div class="trend-box">
+                <div class="trend-title">🚨 主要な業界課題</div>
+                <ul>
+                    <li><strong>労働力人口の減少：</strong>生産年齢人口は1995年ピークから減少。就業者数の自然増は見込めず、シニア・女性・外国人の活用が必須。</li>
+                    <li><strong>人材業界自体の人材不足：</strong>2024年度の倒産件数は92件で過去10年最多。従業員5人未満の小規模事業者が70%超。</li>
+                    <li><strong>賃金の伸び悩み：</strong>派遣スタッフの賃金水準が上昇せず、人材確保が困難に。</li>
+                    <li><strong>過当競争：</strong>差別化が難しく、価格競争に陥りやすい。</li>
+                    <li><strong>法改正対応：</strong>同一労働同一賃金、労働者派遣法改正への継続的な対応負担。</li>
+                    <li><strong>デジタル化の遅れ：</strong>中小人材会社のDX対応が遅れ、大手との格差拡大。</li>
+                </ul>
+            </div>
+            
+            <div class="note-box">
+                <div class="note-title">🌟 成長機会・トレンド</div>
+                <ul>
+                    <li><strong>デジタル人材需要の急増：</strong>DX推進でIT・AI・半導体人材の需要が急拡大（市場規模1.47兆円）。</li>
+                    <li><strong>AIマッチング技術：</strong>生成AIによる求職者プロフィール作成支援、レコメンド機能で差別化。</li>
+                    <li><strong>副業・フリーランス市場：</strong>HiPro、Lotsfulなど副業マッチングサービスが成長。</li>
+                    <li><strong>人的資本経営：</strong>企業の人材投資意識向上で、研修・育成サービスが拡大。</li>
+                    <li><strong>グローバル展開：</strong>リクルート（Indeed）、パーソルなど海外M&Aで市場拡大。</li>
+                    <li><strong>リスキリング支援：</strong>政府のリスキリング政策と連動した人材育成事業。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 主要企業比較表 -->
+        <div class="section">
+            <h2 class="section-title">主要企業 比較表</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>企業名</th>
+                        <th>売上高</th>
+                        <th>従業員数</th>
+                        <th>主要事業</th>
+                        <th>強み・特徴</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>リクルートHD</strong></td>
+                        <td>3.43兆円</td>
+                        <td>約60,000名</td>
+                        <td>派遣・紹介・求人広告</td>
+                        <td>国内最大手、Indeed保有、AIマッチング</td>
+                    </tr>
+                    <tr>
+                        <td><strong>パーソルHD</strong></td>
+                        <td>1.22兆円</td>
+                        <td>約58,000名</td>
+                        <td>派遣・紹介・BPO</td>
+                        <td>業界No.2、派遣に特化、M&A積極展開</td>
+                    </tr>
+                    <tr>
+                        <td><strong>パソナグループ</strong></td>
+                        <td>3,725億円</td>
+                        <td>約20,000名</td>
+                        <td>派遣・紹介・再就職支援</td>
+                        <td>官公庁とのつながり、地方創生</td>
+                    </tr>
+                    <tr>
+                        <td><strong>マイナビ</strong></td>
+                        <td>約3,000億円</td>
+                        <td>約13,000名</td>
+                        <td>求人広告・人材紹介</td>
+                        <td>新卒採用で圧倒的シェア</td>
+                    </tr>
+                    <tr>
+                        <td><strong>エン（旧エン・ジャパン）</strong></td>
+                        <td>約700億円</td>
+                        <td>約3,000名</td>
+                        <td>求人広告・人材紹介</td>
+                        <td>転職サイト満足度No.1、口コミ</td>
+                    </tr>
+                    <tr>
+                        <td><strong>オープンアップG</strong></td>
+                        <td>約1,800億円</td>
+                        <td>派遣22,690名</td>
+                        <td>技術者派遣</td>
+                        <td>エンジニア派遣国内最大規模</td>
+                    </tr>
+                    <tr>
+                        <td><strong>レバレジーズ</strong></td>
+                        <td>約1,200億円</td>
+                        <td>-</td>
+                        <td>IT・医療介護人材紹介</td>
+                        <td>領域特化、高マッチング率、成長企業</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ウィルグループ</strong></td>
+                        <td>約1,200億円</td>
+                        <td>-</td>
+                        <td>販売・コールセンター派遣</td>
+                        <td>販売員派遣業界2位</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ビズリーチ（Visional）</strong></td>
+                        <td>約600億円</td>
+                        <td>-</td>
+                        <td>ハイクラス転職</td>
+                        <td>ダイレクトリクルーティング、HRテック</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 注釈・データソース -->
+        <div class="section">
+            <h2 class="section-title">データソース・注釈</h2>
+            
+            <div class="note-box">
+                <div class="note-title">📚 データ出典</div>
+                <ul>
+                    <li>矢野経済研究所「人材ビジネス市場に関する調査（2024年）」</li>
+                    <li>厚生労働省「労働者派遣事業報告書」</li>
+                    <li>各社有価証券報告書・決算資料（2023年度〜2024年度）</li>
+                    <li>東京商工リサーチ「人材関連サービス業の倒産動向」</li>
+                    <li>日本人材派遣協会、日本人材紹介事業協会等の統計資料</li>
+                </ul>
+            </div>
+            
+            <div class="note-box">
+                <div class="note-title">⚠️ 重要な法律</div>
+                <ul>
+                    <li><strong>労働者派遣法：</strong>派遣事業の許可、派遣期間制限（3年ルール）、同一労働同一賃金、雇用安定措置</li>
+                    <li><strong>職業安定法：</strong>有料職業紹介事業の許可、紹介禁止職種、就職お祝い金の禁止</li>
+                    <li><strong>労働基準法：</strong>労働条件通知書の交付義務、解雇予告</li>
+                    <li><strong>労働契約法：</strong>有期労働契約の無期転換ルール、雇止めの制限</li>
+                    <li><strong>個人情報保護法：</strong>求職者の個人情報の適切な管理</li>
+                </ul>
+            </div>
+            
+            <div class="note-box">
+                <div class="note-title">🔄 法改正の歴史</div>
+                <ul>
+                    <li><strong>2015年：</strong>労働者派遣法改正（特定派遣廃止、3年ルール導入）</li>
+                    <li><strong>2020年：</strong>同一労働同一賃金施行（派遣労働者の待遇改善）</li>
+                    <li><strong>2021年：</strong>就職お祝い金の禁止</li>
+                    <li><strong>2024年：</strong>デジタル給与払い解禁、労働条件明示ルールの強化</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- フッター -->
+        <div class="section" style="background: #2c3e50; color: white; text-align: center;">
+            <p style="margin: 20px 0;">📊 人材サービス業界 詳細相関図・組織構造分析</p>
+            <p style="opacity: 0.8; font-size: 0.9em;">作成日：2025年2月 | 市場規模・契約関係・DX課題を網羅</p>
+            <p style="opacity: 0.8; font-size: 0.9em;">※データは2024年度時点。最新情報は各社公式発表をご確認ください。</p>
+        </div>
+    </div>
+</body>
+</html>
